@@ -108,11 +108,39 @@ format = '[$symbol$context(\($namespace\))]($style) '
 style = "cyan"
 disabled = false
 EOF
-
-
 # Optional alias for nvim
 grep -qxF 'alias vim="nvim"' ~/.bashrc || echo 'alias vim="nvim"' >> ~/.bashrc
 
+# Install Claude Code using native installer (alternative to npm)
+echo "Installing Claude Code..."
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Add to PATH if needed
+export PATH="$HOME/.local/bin:$PATH"
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+
+# Verify installation
+if command -v claude &> /dev/null; then
+    echo "Claude Code installed successfully!"
+    claude --version
+else
+    echo "Claude Code installation failed!"
+    exit 1
+fi
+
+# Verify installation
+if command -v claude &> /dev/null; then
+    echo "Claude Code installed successfully!"
+    claude --version
+else
+    echo "Claude Code installation failed!"
+    exit 1
+fi
+
+# Verify installation
+claude --version || echo "Claude Code installation failed"
+
+echo "Setup complete!"
 # Verify installs
 echo "✅ Installed versions:"
 $BIN_DIR/kubectl version --client || true
